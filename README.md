@@ -50,7 +50,7 @@ By default, this package materializes the following final tables:
 To use this dbt package, you must have the following:
 
 - At least one Fivetran MNTN connection syncing data into your destination.
-- A **BigQuery**, **Snowflake**, **Redshift**, **PostgreSQL**, or **Databricks** destination.
+- A **BigQuery**, **Snowflake**, **Redshift**, **PostgreSQL**, or **Databricks** destination, or a Fivetran **Managed Data Lake Service (MDLS)** destination with [Lake Compute](https://docs.getdbt.com/docs/lake-compute) enabled (requires dbt v2).
 - The `advertiser` and `advertiser_info` source tables syncing, which power `mntn__account_report`. Note that account-level context (`account_id`/`account_name`) is not enriched into the other end models, since MNTN's other source tables carry no advertiser identifier of their own and a single MNTN connection can span multiple advertiser accounts.
 - Note that `creative_group`, `campaign_info`, `creative`, `creative_info`, `ad_info`, `analytics_by_country`, and `analytics_by_state` are optional source tables. If any of these are not syncing for your MNTN connection, the corresponding report(s) are disabled by default — see [Enable or Disable Optional Reports](#enable-or-disable-optional-reports) below.
 
@@ -68,7 +68,7 @@ Include the following mntn package version in your `packages.yml` file:
 ```yml
 packages:
   - package: fivetran/mntn
-    version: [">=0.2.0", "<0.3.0"] # we recommend using ranges to capture non-breaking changes automatically
+    version: [">=0.3.0", "<0.4.0"] # we recommend using ranges to capture non-breaking changes automatically
 ```
 
 #### Databricks Dispatch Configuration
